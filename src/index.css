@@ -1,0 +1,430 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #040812;
+    color: #e2e8f0;
+    overflow-x: hidden;
+  }
+
+  input, select, textarea {
+    background-color: rgba(15, 23, 42, 0.78);
+    border-color: rgba(148, 163, 184, 0.22);
+    color: #f1f5f9;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    background-color: rgba(15, 23, 42, 0.94);
+    border-color: rgba(56, 189, 248, 0.65);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16), 0 8px 20px -8px rgba(37, 99, 235, 0.4);
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #64748b;
+  }
+
+  option {
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+}
+
+/* ---------- 3D Ambient Space & Volumetric Lighting ---------- */
+.bg-space-3d {
+  background:
+    radial-gradient(ellipse 80% 55% at 15% -10%, rgba(37, 99, 235, 0.24), transparent 62%),
+    radial-gradient(ellipse 65% 50% at 88% 8%, rgba(99, 102, 241, 0.18), transparent 58%),
+    radial-gradient(ellipse 65% 50% at 50% 108%, rgba(6, 182, 212, 0.15), transparent 62%),
+    #040812;
+}
+
+.perspective-grid {
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.stage-3d {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+/* ---------- Keyframe Animations ---------- */
+@keyframes float3d {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 12px) rotateX(2deg) rotateY(-2deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes iconLevitate {
+  0%, 100% {
+    transform: translateZ(18px) translateY(0px) rotateZ(0deg);
+  }
+  50% {
+    transform: translateZ(26px) translateY(-3px) rotateZ(4deg);
+  }
+}
+
+@keyframes pageEnter3d {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) translate3d(0, 22px, -60px) rotateX(4.5deg) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes cardEnter3d {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) translate3d(0, 18px, -36px) rotateX(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg);
+  }
+}
+
+@keyframes modalEnter3d {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 28px, -120px) rotateX(10deg) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes orbDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(60px, -40px, 0) scale(1.12);
+  }
+  66% {
+    transform: translate3d(-40px, 35px, 0) scale(0.94);
+  }
+}
+
+@keyframes orbDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-70px, -50px, 0) scale(1.15);
+  }
+}
+
+@keyframes borderShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow:
+      0 10px 24px -6px rgba(37, 99, 235, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 14px 32px -4px rgba(56, 189, 248, 0.72),
+      0 0 18px -2px rgba(99, 102, 241, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+@keyframes logoSpin3d {
+  0%, 100% {
+    transform: perspective(600px) rotateY(-12deg) rotateX(6deg);
+  }
+  50% {
+    transform: perspective(600px) rotateY(12deg) rotateX(-6deg);
+  }
+}
+
+@keyframes scanlineSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20%, 80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+/* ---------- Animation Helper Classes ---------- */
+.page-enter-3d {
+  animation: pageEnter3d 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.card-enter-3d {
+  animation: cardEnter3d 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-enter-3d {
+  animation: modalEnter3d 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.float-3d {
+  animation: float3d 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.logo-3d {
+  animation: logoSpin3d 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.icon-3d {
+  animation: iconLevitate 4.5s ease-in-out infinite;
+}
+
+.orb-drift-a {
+  animation: orbDriftA 18s ease-in-out infinite;
+}
+
+.orb-drift-b {
+  animation: orbDriftB 22s ease-in-out infinite;
+}
+
+.bar-animate-3d {
+  animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------- 3D Glassmorphic Surfaces ---------- */
+.glass-3d {
+  position: relative;
+  background: linear-gradient(155deg, rgba(20, 31, 56, 0.80) 0%, rgba(9, 15, 30, 0.90) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 24px 50px -14px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(15, 23, 42, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.glass-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(110deg, transparent 25%, rgba(56, 189, 248, 0.35) 50%, transparent 75%);
+  background-size: 250% 100%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.glass-3d:hover::before {
+  opacity: 1;
+  animation: borderShimmer 2.8s linear infinite;
+}
+
+.glass-3d-hover:hover {
+  transform: translateY(-4px) translateZ(10px);
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow:
+    0 32px 64px -12px rgba(2, 6, 23, 0.88),
+    0 0 32px -6px rgba(56, 189, 248, 0.26),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+}
+
+/* 3D Extruded KPI Pedestal */
+.kpi-3d {
+  position: relative;
+  background: linear-gradient(145deg, rgba(24, 36, 66, 0.85), rgba(10, 16, 31, 0.94));
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 18px 36px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.kpi-3d:hover {
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow:
+    0 28px 50px -10px rgba(0, 0, 0, 0.85),
+    0 0 28px -4px rgba(56, 189, 248, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Tactile 3D Button */
+.btn-3d-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 10px 24px -6px rgba(37, 99, 235, 0.65),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-3d-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+}
+
+.btn-3d-primary:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-3d-primary:hover {
+  filter: brightness(1.09);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px -6px rgba(56, 189, 248, 0.65);
+}
+
+.btn-3d-primary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-3d-ghost {
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.5);
+  color: #e2e8f0;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-3d-ghost:hover {
+  background: rgba(51, 65, 85, 0.88);
+  border-color: rgba(56, 189, 248, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.75), 0 0 14px -4px rgba(56, 189, 248, 0.25);
+}
+
+/* 3D Animated Navigation Pill */
+.nav-pill-3d {
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.94), rgba(79, 70, 229, 0.90), rgba(14, 165, 233, 0.88));
+  background-size: 180% 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.30);
+  animation: glowPulse 3.6s ease-in-out infinite;
+  transform: translateZ(8px);
+}
+
+.nav-item-3d {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+}
+.nav-item-3d:hover {
+  transform: translateX(4px) translateZ(6px);
+}
+
+/* Table row depth hover */
+tbody tr {
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+/* Digital twin holographic scanline */
+.scanline-3d {
+  animation: scanlineSweep 4.5s ease-in-out infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-3d,
+  .card-enter-3d,
+  .modal-enter-3d,
+  .float-3d,
+  .float-slow,
+  .logo-3d,
+  .icon-3d,
+  .orb-drift-a,
+  .orb-drift-b,
+  .nav-pill-3d,
+  .scanline-3d,
+  .bar-animate-3d {
+    animation: none !important;
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.65);
+}
+
+@media print {
+  aside, header, .no-print, canvas.scene-bg-3d {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .glass-3d, .kpi-3d {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+}
